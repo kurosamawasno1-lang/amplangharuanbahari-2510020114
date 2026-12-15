@@ -1,0 +1,484 @@
+/* ===== 1. Reset & variabel warna ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --utama: #ef6c00;
+  --aksen: #ffb300;
+  --latar: #fff8e1;
+  --teks: #3e2723;
+  --kartu: #ffffff;
+  --garis: #e0d6cc;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--latar);
+  color: var(--teks);
+  line-height: 1.6;
+}
+
+/* ===== 2. Navbar (Flexbox) ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--utama);
+  padding: 16px 8%;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--kartu);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--aksen);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  list-style: none;
+}
+
+.menu a {
+  color: var(--kartu);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.menu a:hover,
+.menu a.aktif {
+  background-color: var(--aksen);
+  color: var(--teks);
+}
+
+/* ===== 3. Hero ===== */
+.hero {
+  text-align: center;
+  padding: 80px 8%;
+  background: linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
+    url("../img/banner.webp") center / cover;
+  color: var(--kartu);
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.tombol {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 28px;
+  background-color: var(--aksen);
+  color: var(--teks);
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 30px;
+}
+
+.tombol:hover {
+  background-color: var(--kartu);
+}
+
+/* ===== 4. Kontainer & judul ===== */
+.kontainer {
+  padding: 40px 8%;
+}
+
+.judul-bagian {
+  text-align: center;
+  margin: 24px 0;
+  color: var(--utama);
+}
+
+/* ===== 5. Kartu produk (Grid) & tim (Flexbox) ===== */
+.daftar-kartu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.daftar-tim {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.kartu,
+.kartu-tim {
+  width: 100%;
+  padding: 16px;
+  background-color: var(--kartu);
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+  transition: transform .2s;
+}
+
+.kartu-tim {
+  width: 280px;
+}
+
+.kartu:hover,
+.kartu-tim:hover {
+  transform: translateY(-6px);
+}
+
+.kartu img,
+.kartu-tim img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.harga {
+  font-weight: bold;
+  color: var(--utama);
+  font-size: 20px;
+}
+
+.keunggulan {
+  max-width: 600px;
+  margin: 0 auto;
+  padding-left: 0;
+  list-style: none;
+}
+
+.keunggulan li {
+  border-left: 4px solid var(--aksen);
+  background-color: #ffffff;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.keunggulan li:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== 6. Tabel produk / cabang ===== */
+.tabel-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabel-produk {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--kartu);
+}
+
+.tabel-produk caption {
+  margin-bottom: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.tabel-produk th {
+  background-color: var(--utama);
+  color: var(--kartu);
+  padding: 12px;
+}
+
+.tabel-produk td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+.tabel-produk tbody tr:nth-child(even) {
+  background-color: #fff3e0;
+}
+
+/* ===== 7. Formulir ===== */
+.form-pesan {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--kartu);
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.form-pesan fieldset {
+  border: 1px solid #ffe0b2;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.form-pesan label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.form-pesan input[type="text"],
+.form-pesan input[type="tel"],
+.form-pesan input[type="email"],
+.form-pesan input[type="date"],
+.form-pesan input[type="number"],
+.form-pesan select,
+.form-pesan textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.form-pesan input:focus,
+.form-pesan select:focus,
+.form-pesan textarea:focus {
+  outline: none;
+  border-color: var(--utama);
+  box-shadow: 0 0 0 3px rgba(239, 108, 0, 0.2);
+}
+
+.form-pesan button {
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  background-color: var(--utama);
+  color: var(--kartu);
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.form-pesan button:hover {
+  background-color: #d85f00;
+}
+
+.total {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--utama);
+  margin-top: 12px;
+}
+
+.error {
+  color: #c62828;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.ringkasan {
+  display: none;
+  max-width: 600px;
+  margin: 24px auto 0;
+  padding: 20px;
+  background-color: #e8f5e9;
+  border-radius: 8px;
+  border-left: 6px solid #43a047;
+}
+
+#ringkasan-pesanan {
+  max-width: 600px;
+  margin: 24px auto;
+  padding: 18px 20px;
+  text-align: left;
+  background: #fff8f0;
+  border: 1px solid #e66b00;
+  border-radius: 8px;
+}
+
+/* ===== 8. Footer ===== */
+.footer {
+  text-align: center;
+  padding: 24px;
+  background-color: var(--teks);
+  color: var(--kartu);
+  margin-top: 40px;
+}
+
+.footer a {
+  color: #ffb74d;
+  font-weight: bold;
+}
+
+/* ===== 9. Aturan tambahan Tugas 3 & JavaScript ===== */
+.bagian-tentang {
+  margin-bottom: 32px;
+}
+
+.foto-tentang {
+  display: block;
+  max-width: 100%;
+  width: 520px;
+  border-radius: 10px;
+  margin: 16px auto;
+}
+
+.daftar-misi {
+  padding-left: 22px;
+}
+
+.daftar-misi li {
+  margin-bottom: 8px;
+}
+
+.kartu-tim p {
+  color: var(--utama);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.rating-bintang {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: 6px;
+}
+
+.rating-bintang input[type="radio"] {
+  display: none;
+}
+
+.rating-bintang label {
+  font-size: 32px;
+  line-height: 1;
+  color: #d7ccc8;
+  cursor: pointer;
+  margin: 0;
+}
+
+.rating-bintang input[type="radio"]:checked + label,
+.rating-bintang input[type="radio"]:checked + label ~ label,
+.rating-bintang label:hover,
+.rating-bintang label:hover ~ label {
+  color: var(--aksen);
+}
+
+.hamburger {
+  display: none;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ===== 10. Responsive: layar lebar (>= 1200px) ===== */
+@media (min-width: 1200px) {
+  .daftar-kartu {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ===== 11. Responsive: tablet (<= 900px) ===== */
+@media (max-width: 900px) {
+  .daftar-kartu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+}
+
+/* ===== 12. Responsive: ponsel (<= 600px) ===== */
+@media (max-width: 600px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hamburger {
+    display: inline-block;
+  }
+
+  .navbar nav {
+    width: 100%;
+  }
+
+  .menu {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 0;
+  }
+
+  .menu.tampil {
+    display: flex;
+  }
+
+  .daftar-kartu {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 48px 6%;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .tabel-wrapper {
+    overflow-x: visible;
+  }
+
+  .tabel-produk caption {
+    display: table-caption;
+    width: auto;
+    margin-bottom: 12px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .tabel-produk thead {
+    display: none;
+  }
+
+  .tabel-produk tbody,
+  .tabel-produk tr,
+  .tabel-produk td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabel-produk tr {
+    margin-bottom: 14px;
+    padding: 12px;
+    border: 1px solid #f0c9a6;
+    border-radius: 8px;
+    background-color: var(--kartu);
+  }
+
+  .tabel-produk td {
+    padding: 4px 0;
+    border: none;
+  }
+
+  .tabel-produk td img {
+    width: 110px;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .tabel-produk td:nth-child(4) {
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--utama);
+  }
+
+  .tabel-produk td:nth-child(6) {
+    font-weight: bold;
+  }
+}
