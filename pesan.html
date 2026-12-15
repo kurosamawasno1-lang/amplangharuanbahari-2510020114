@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Amplang Haruan Bahari - 2510020114</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Amplang<span>Haruan</span></a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu">&#9776;</button>
+        <nav>
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="pesan.html" class="aktif">Pesan</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="kontak.html">Kontak Kami</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="kontainer">
+        <h2 class="judul-bagian">Formulir Pemesanan</h2>
+        <form class="form-pesan" action="#" method="get">
+            <fieldset>
+                <legend>Data Pemesan</legend>
+                <p>
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama" placeholder="contoh: Lebron James" required>
+                </p>
+                <p>
+                    <label for="wa">Nomor WhatsApp</label>
+                    <input type="tel" id="wa" name="wa" placeholder="08xxxxxxxxxx" required>
+                </p>
+                <p>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="contoh: namaemail@email.com" required>
+                </p>
+                <p>
+                    <label for="alamat">Alamat Pengantaran</label>
+                    <textarea id="alamat" name="alamat" rows="3" cols="40" required></textarea>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Detail Pesanan</legend>
+                <p>
+                    <label for="produk">Pilih Produk</label>
+                    <select id="produk" name="produk">
+                        <option value="25000">Amplang Ikan Haruan - Rp25.000</option>
+                        <option value="22000">Kerupuk Haruan - Rp22.000</option>
+                        <option value="24000">Kerupuk Udang Banjar - Rp24.000</option>
+                        <option value="18000">Keripik Tempe Gurih - Rp18.000</option>
+                        <option value="15000">Es Jeruk Limau Segar - Rp15.000</option>
+                        <option value="16000">Sambal Acan Kemasan - Rp16.000</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="jumlah">Jumlah</label>
+                    <input type="number" id="jumlah" name="jumlah" min="1" value="1">
+                </p>
+                <p>
+                    <label for="tanggal">Tanggal Antar</label>
+                    <input type="date" id="tanggal" name="tanggal" required>
+                </p>
+                <div>
+                    <span>Metode Pembayaran:</span>
+                    <label>
+                        <input type="radio" id="cod" name="bayar" value="cod" checked>
+                        Bayar di tempat (COD)
+                    </label>
+                    <label>
+                        <input type="radio" id="transfer" name="bayar" value="transfer">
+                        Transfer All Payment
+                    </label>
+                </div>
+                <div id="pilihan-payment" style="display: none;">
+                    <label for="jenis-payment">Pilih Metode Transfer / E-Wallet</label>
+                    <select id="jenis-payment" name="jenis_payment">
+                        <option value="QRIS">QRIS (Semua Bank & E-Wallet)</option>
+                        <option value="DANA">DANA</option>
+                        <option value="ShopeePay">ShopeePay</option>
+                        <option value="GoPay">GoPay</option>
+                        <option value="OVO">OVO</option>
+                        <option value="Transfer Bank (BCA / BRI / Mandiri / BNI)">Transfer Bank (BCA / BRI / Mandiri / BNI)</option>
+                    </select>
+                </div>
+                <p>
+                    <input type="checkbox" id="kartu" name="kartu">
+                    <label for="kartu">Tambah kartu ucapan (gratis)</label>
+                </p>
+            </fieldset>
+
+            <p>
+                <button type="submit" class="tombol">Kirim Pesanan</button>
+                <button type="reset" class="tombol tombol-reset">Ulangi</button>
+            </p>
+        </form>
+        <div id="ringkasan-pesanan" style="display: none;"></div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Amplang Haruan Bahari — Dibuat oleh Ruhayat Hidayat (2510020114)</p>
+        <p>Kredit ilustrasi banner: AI generated image</p>
+        <p>
+            Pesan atau tanya langsung via <a href="https://wa.me/6289523339759" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.querySelector(".form-pesan");
+            const radiosBayar = form ? form.querySelectorAll('input[name="bayar"]') : [];
+            const boxPayment = document.getElementById("pilihan-payment");
+            const selectPayment = document.getElementById("jenis-payment");
+            const inputTanggal = document.getElementById("tanggal");
+
+            if (!form || !boxPayment) return;
+
+            if (inputTanggal) {
+                const besok = new Date();
+                besok.setDate(besok.getDate() + 1);
+                const yyyy = besok.getFullYear();
+                const mm = String(besok.getMonth() + 1).padStart(2, "0");
+                const dd = String(besok.getDate()).padStart(2, "0");
+                inputTanggal.min = `${yyyy}-${mm}-${dd}`;
+            }
+
+            function aturTampilanPayment() {
+                const terpilih = form.querySelector('input[name="bayar"]:checked');
+                if (terpilih && terpilih.value === "transfer") {
+                    boxPayment.style.display = "block";
+                } else {
+                    boxPayment.style.display = "none";
+                }
+            }
+
+            aturTampilanPayment();
+
+            radiosBayar.forEach(function (radio) {
+                radio.addEventListener("change", aturTampilanPayment);
+            });
+
+            form.addEventListener("reset", function () {
+                setTimeout(aturTampilanPayment, 0);
+            });
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const nomorWA = "6289523339759";
+
+                const nama = document.getElementById("nama").value.trim();
+                const wa = document.getElementById("wa").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const alamat = document.getElementById("alamat").value.trim();
+
+                if (nama.length < 3) {
+                    alert("Nama minimal 3 huruf.");
+                    return;
+                }
+
+                if (!/^08\d{8,11}$/.test(wa)) {
+                    alert("Nomor WA harus diawali 08 dan berisi 10-13 digit angka.");
+                    return;
+                }
+
+                const selectProduk = document.getElementById("produk");
+                const hargaSatuan = Number(selectProduk.value) || 0;
+                const namaProduk = selectProduk.options[selectProduk.selectedIndex].text;
+
+                const jumlah = Number(document.getElementById("jumlah").value) || 1;
+                const totalHarga = hargaSatuan * jumlah;
+
+                const tanggal = document.getElementById("tanggal").value || "-";
+
+                const terpilihBayar = form.querySelector('input[name="bayar"]:checked');
+                const metodeBayar =
+                    terpilihBayar && terpilihBayar.value === "transfer"
+                        ? `Transfer All Payment (${selectPayment.value})`
+                        : "Bayar di tempat (COD)";
+
+                const kartuUcapan = document.getElementById("kartu").checked ? "Ya (Gratis)" : "Tidak";
+
+                const formatRupiah = (angka) =>
+                    "Rp" + angka.toLocaleString("id-ID");
+
+                const ringkasanBox = document.getElementById("ringkasan-pesanan");
+                if (ringkasanBox) {
+                    ringkasanBox.style.display = "block";
+                    ringkasanBox.innerHTML =
+                        `<h3>Ringkasan Pesanan</h3>` +
+                        `<p><strong>Nama:</strong> ${nama}</p>` +
+                        `<p><strong>No. WA:</strong> ${wa}</p>` +
+                        `<p><strong>Produk:</strong> ${namaProduk}</p>` +
+                        `<p><strong>Jumlah:</strong> ${jumlah}</p>` +
+                        `<p><strong>Total Bayar:</strong> ${formatRupiah(totalHarga)}</p>` +
+                        `<p><strong>Tanggal Antar:</strong> ${tanggal}</p>` +
+                        `<p><strong>Pembayaran:</strong> ${metodeBayar}</p>` +
+                        `<p><strong>Kartu Ucapan:</strong> ${kartuUcapan}</p>`;
+                }
+
+                const teksPesan =
+                    `Halo Amplang Haruan Bahari, saya ingin memesan:\n\n` +
+                    `*Data Pemesan*\n` +
+                    `• Nama: ${nama}\n` +
+                    `• No. WA: ${wa}\n` +
+                    `• Email: ${email}\n` +
+                    `• Alamat: ${alamat}\n\n` +
+                    `*Detail Pesanan*\n` +
+                    `• Produk: ${namaProduk}\n` +
+                    `• Jumlah: ${jumlah}\n` +
+                    `• Estimasi Total: ${formatRupiah(totalHarga)}\n` +
+                    `• Tanggal Antar: ${tanggal}\n` +
+                    `• Pembayaran: ${metodeBayar}\n` +
+                    `• Kartu Ucapan: ${kartuUcapan}`;
+
+                const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(teksPesan)}`;
+                window.location.href = urlWA;
+            });
+        });
+    </script>
+  <script src="js/script.js"></script>
+</body>
+</html>
